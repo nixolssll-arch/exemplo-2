@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Caminho do Tesouro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffcc70, #ff8177);
+      text-align: center;
+      padding: 40px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff3;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #0004;
+    }
+    h1 {
+      color: #222;
+    }
+    .fase {
+      display: none;
+      margin-top: 20px;
+    }
+    .ativa {
+      display: block;
+    }
+    input {
+      padding: 10px;
+      border: 2px solid #444;
+      border-radius: 8px;
+      width: 70%;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      background: #222;
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #444;
+    }
+    .tesouro {
+      font-size: 1.3em;
+      color: darkgreen;
+      font-weight: bold;
+    }
+    .final {
+      margin-top: 15px;
+      font-size: 1.1em;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🏴‍☠️ Caminho do Tesouro</h1>
+    <p>Resolva os enigmas e encontre o tesouro escondido!</p>
+
+    <div id="fase1" class="fase">
+      <p>🔒 Fase 1: Digite a primeira senha:</p>
+      <input type="text" id="resposta1" placeholder="Digite a senha">
+      <button onclick="verificar(1, 'mercosul')">Enviar</button>
+    </div>
+
+    <div id="fase2" class="fase">
+      <p>🔒 Fase 2: Digite a segunda senha:</p>
+      <input type="text" id="resposta2" placeholder="Digite a senha">
+      <button onclick="verificar(2, 'migracao')">Enviar</button>
+    </div>
+
+    <div id="fase3" class="fase">
+      <p>🔒 Fase 3: Digite a terceira senha:</p>
+      <input type="text" id="resposta3" placeholder="Digite a senha">
+      <button onclick="verificar(3, 'maya')">Enviar</button>
+    </div>
+
+    <div id="fase4" class="fase">
+      <p>🔒 Fase 4: Digite a quarta senha:</p>
+      <input type="text" id="resposta4" placeholder="Digite a senha">
+      <button onclick="verificar(4, 'caes')">Enviar</button>
+    </div>
+
+    <div id="fase5" class="fase">
+      <p>🔒 Fase 5: Digite a quinta senha:</p>
+      <input type="text" id="resposta5" placeholder="Digite a senha">
+      <button onclick="verificar(5, 'amazonia')">Enviar</button>
+    </div>
+
+    <div id="tesouro" class="fase">
+      <p class="tesouro">🎉 Parabéns! Você encontrou o tesouro escondido! 🪙💎</p>
+      <p class="final">🙏 Obrigado por jogar, este é o final.</p>
+    </div>
+  </div>
+
+  <script>
+    let progresso = localStorage.getItem("faseAtual") || 1;
+    mostrarFase(progresso);
+
+    function mostrarFase(num) {
+      document.querySelectorAll(".fase").forEach(div => div.classList.remove("ativa"));
+      document.getElementById("fase" + num)?.classList.add("ativa");
+      if (num == 6) {
+        document.getElementById("tesouro").classList.add("ativa");
+      }
+    }
+
+    function verificar(fase, respostaCorreta) {
+      let resposta = document.getElementById("resposta" + fase).value.trim().toLowerCase();
+      if (resposta === respostaCorreta) {
+        alert("✅ Correto! Avance para a próxima fase!");
+        let proxima = fase + 1;
+        localStorage.setItem("faseAtual", proxima);
+        mostrarFase(proxima);
+      } else {
+        alert("❌ Senha incorreta, tente novamente!");
+      }
+    }
+  </script>
+</body>
+</html>
